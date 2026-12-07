@@ -94,3 +94,6 @@ KR.brands=[
  }
 ];
 KR.list=KR.brands.flatMap(b=>b.ks);KR.href=k=>(KR.list.find(x=>x.id===k)||{}).h;
+// Video di layar (opsional). Letakkan file MP4 di folder video/, lalu isi misalnya:
+// KR.videos=[{t:'Trailer',src:'video/trailer.mp4'}];
+KR.videos=[];

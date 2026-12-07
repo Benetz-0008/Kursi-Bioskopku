@@ -1,11 +1,11 @@
 KR.base=(document.currentScript&&document.currentScript.src||'').replace(/assets\/engine\.js.*$/,'');
-document.body.insertAdjacentHTML('afterbegin',"<canvas id=\"cv\"></canvas>\n<div id=\"top\"><div id=\"pk\"><button id=\"pkb\"><span id=\"pkbr\"></span><b id=\"pkn\"></b><span>▾</span></button><div id=\"pkm\"><div id=\"pkt\"></div><input id=\"pks\" placeholder=\"Cari studio…\" autocomplete=\"off\"><div id=\"pkl\"></div></div></div><div class=\"grp\"><button id=\"mR\" class=\"on\">👁 Real View</button><button id=\"m3\">🗺 Denah 3D</button></div></div>\n<div id=\"hint\"></div>\n<div id=\"card\">\n <div class=\"ch\"><div><div id=\"sn\">–</div><div id=\"ss\"></div></div><div id=\"vd\"></div></div>\n <div class=\"mt\"><div><b id=\"mD\"></b><small>Jarak (m)</small></div><div><b id=\"mF\"></b><small>Lebar layar</small></div><div><b id=\"mN\"></b><small>Dongak leher</small></div><div><b id=\"mS\"></b><small id=\"mSl\">Skor umum</small></div></div>\n <div id=\"sb\"><i id=\"sbf\"></i></div>\n <div class=\"q\"><span>Lompat ke kursi</span><button data-q=\"best\">★ Terbaik</button><button data-q=\"f\">↑ Depan</button><button data-q=\"m\">◎ Sweet spot</button><button data-q=\"b\">↓ Belakang</button><button data-q=\"c\">◣ Pojok</button></div>\n <div id=\"nt\"></div>\n</div>\n<div id=\"pn\">\n <div class=\"ph\"><b>Denah kursi</b><span id=\"leg\"></span><button id=\"hide\">Sembunyikan ⌄</button></div>\n <div class=\"ctl\">\n  <label>Kriteria Kursi<select id=\"hm\"><option value=\"\">Belum dipilih</option><option value=\"d\">Bebas Distorsi</option><option value=\"l\">Ramah Leher</option><option value=\"m\">Ramah Mata Minus</option></select></label>\n  <label>Rasio film<select id=\"ar\"><option value=\"1.90\">1.90:1</option><option value=\"2.39\">2.39:1 (Scope)</option><option value=\"1.85\">1.85:1 (Flat)</option><option value=\"1.43\">1.43:1 (IMAX penuh)</option></select></label>\n  <label>Kepala penonton<button id=\"tglCrowd\">Mati</button></label>\n </div>\n <div id=\"cx\"></div>\n <div id=\"scr\"></div><div id=\"map\"></div>\n</div>\n<button id=\"hb\">🪑 Tampilkan denah</button>\n<div id=\"err\">Three.js gagal dimuat. Periksa koneksi internet lalu muat ulang.</div>");
+document.body.insertAdjacentHTML('afterbegin',"<canvas id=\"cv\"></canvas>\n<div id=\"top\"><div id=\"pk\"><button id=\"pkb\"><span id=\"pkbr\"></span><b id=\"pkn\"></b><span>▾</span></button><div id=\"pkm\"><div id=\"pkt\"></div><input id=\"pks\" placeholder=\"Cari studio…\" autocomplete=\"off\"><div id=\"pkl\"></div></div></div><div class=\"grp\"><button id=\"mR\" class=\"on\">👁 Real View</button><button id=\"m3\">🗺 Denah 3D</button><button id=\"lt\">💡 Lampu: Nyala</button></div></div>\n<div id=\"hint\"></div>\n<div id=\"card\">\n <div class=\"ch\"><div><div id=\"sn\">–</div><div id=\"ss\"></div></div><div id=\"vd\"></div></div>\n <div class=\"mt\"><div><b id=\"mD\"></b><small>Jarak (m)</small></div><div><b id=\"mF\"></b><small>Lebar layar</small></div><div><b id=\"mN\"></b><small>Dongak leher</small></div><div><b id=\"mS\"></b><small id=\"mSl\">Skor umum</small></div></div>\n <div id=\"sb\"><i id=\"sbf\"></i></div>\n <div class=\"q\"><span>Lompat ke kursi</span><button data-q=\"best\">★ Terbaik</button><button data-q=\"f\">↑ Depan</button><button data-q=\"m\">◎ Sweet spot</button><button data-q=\"b\">↓ Belakang</button><button data-q=\"c\">◣ Pojok</button></div>\n <div id=\"nt\"></div>\n</div>\n<div id=\"pn\">\n <div class=\"ph\"><b>Denah kursi</b><span id=\"leg\"></span><button id=\"hide\">Sembunyikan ⌄</button></div>\n <div class=\"ctl\">\n  <label>Kriteria Kursi<select id=\"hm\"><option value=\"\">Belum dipilih</option><option value=\"d\">Bebas Distorsi</option><option value=\"l\">Ramah Leher</option><option value=\"m\">Ramah Mata Minus</option></select></label>\n  <label>Rasio film<select id=\"ar\"><option value=\"1.90\">1.90:1</option><option value=\"2.39\">2.39:1 (Scope)</option><option value=\"1.85\">1.85:1 (Flat)</option><option value=\"1.43\">1.43:1 (IMAX penuh)</option></select></label>\n  <label>Kepala penonton<button id=\"tglCrowd\">Mati</button></label><label id=\"vl\" style=\"display:none\">Video di layar<select id=\"vs\"><option value=\"\">Tanpa video</option></select></label>\n </div>\n <div id=\"cx\"></div>\n <div id=\"scr\"></div><div id=\"map\"></div>\n</div>\n<button id=\"hb\">🪑 Tampilkan denah</button>\n<div id=\"err\">Three.js gagal dimuat. Periksa koneksi internet lalu muat ulang.</div>");
 if(!window.THREE){document.getElementById('err').style.display='grid'}else{
 const rg=KR.rg,L='ABCDEFGHIJKLMNOPQRSTUVWXYZ',C=KR.studios;
 const $=id=>document.getElementById(id),SW=.55,SY=1.2,D=Math.PI/180;
-let key,f,ST=[],BT=[],BM,BK,HD,showCrowd=false,sk=0,mode='R',yaw=0,pit=0,th=.5,ph=1,rad=30,tgt=new THREE.Vector3(),cache=[];
+let key,f,ST=[],BT=[],BM,BK,HD,showCrowd=false,scM=null,BEAM=null,lightsOn=true,videoOn=false,cc=0,sk=0,mode='R',yaw=0,pit=0,th=.5,ph=1,rad=30,tgt=new THREE.Vector3(),cache=[];
 const cv=$('cv'),R=new THREE.WebGLRenderer({canvas:cv,antialias:true}),S=new THREE.Scene(),cam=new THREE.PerspectiveCamera(62,1,.1,300),G=new THREE.Group();
-S.background=new THREE.Color(0x05080c);S.add(G);S.add(new THREE.AmbientLight(0x6b8a90,.55));
+S.background=new THREE.Color(0x05080c);S.add(G);const amb=new THREE.AmbientLight(0xffffff,2.6);S.add(amb);
 const pl=new THREE.PointLight(0xffc890,1.5,90);S.add(pl);
 const ring=new THREE.Mesh(new THREE.TorusGeometry(.35,.04,8,24),new THREE.MeshBasicMaterial({color:0xf5b82e}));ring.rotation.x=Math.PI/2;S.add(ring);
 const M=(c,o)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.9},o||{}));
@@ -43,7 +43,7 @@ function envir(W,Dp,H,cy,lc){
  const wn=add(new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.2),M(0x030304)));wn.position.set(0,Hp,Dp-.03);wn.rotation.y=Math.PI;
  const sw=f.w/2,y0=SY,y1=SY+f.h,a=new THREE.Vector3(0,Hp,pz-1.1),p=[new THREE.Vector3(-sw,y0,0),new THREE.Vector3(sw,y0,0),new THREE.Vector3(sw,y1,0),new THREE.Vector3(-sw,y1,0)];
  const pts=[];for(let i=0;i<4;i++)pts.push(a,p[i],p[(i+1)%4]);
- add(new THREE.Mesh(new THREE.BufferGeometry().setFromPoints(pts),new THREE.MeshBasicMaterial({color:0xcfe6ff,transparent:true,opacity:.05,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending})))}
+ BEAM=add(new THREE.Mesh(new THREE.BufferGeometry().setFromPoints(pts),new THREE.MeshBasicMaterial({color:0xcfe6ff,transparent:true,opacity:.05,side:THREE.DoubleSide,depthWrite:false,blending:THREE.AdditiveBlending})))}
 function seatBack(){const g=new THREE.BoxGeometry(.46,.64,.16,6,8,1),p=g.attributes.position;
  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const u=(y+.32)/.64,a=Math.abs(x)/.23;
   y-=.07*Math.pow(a,3)*u+.03*(1-a)*u*u;x*=1-.08*u*u;z+=.08*u;p.setXYZ(i,x,y,z)}
@@ -67,7 +67,7 @@ function build(k){
  sc=new THREE.Mesh(new THREE.CylinderGeometry(Rr,Rr,f.h,64,1,true,Math.PI-tl/2,tl),new THREE.MeshBasicMaterial({map:tx,side:THREE.BackSide}));sc.position.set(0,cy,Rr);
  const fc=new THREE.Mesh(new THREE.CylinderGeometry(Rr+.08,Rr+.08,f.h+.5,64,1,true,Math.PI-(tl+.5/Rr)/2,tl+.5/Rr),new THREE.MeshBasicMaterial({color:0,side:THREE.BackSide}));fc.position.set(0,cy,Rr);G.add(fc);cache.push(fc)}
  else{sc=new THREE.Mesh(new THREE.PlaneGeometry(f.w,f.h),new THREE.MeshBasicMaterial({map:sTex}));sc.position.set(0,cy,.02)}
- G.add(sc);cache.push(sc);
+ G.add(sc);cache.push(sc);scM=sc.material;
  if(!f.cr){const fr=new THREE.Mesh(new THREE.BoxGeometry(f.w+.4,f.h+.4,.1),M(0x000000));fr.position.set(0,cy,-.04);G.add(fr)}
  const lc=t.lc||0x2fe0c0,tm=new THREE.MeshBasicMaterial({color:lc});
  const sg=new THREE.Mesh(new THREE.PlaneGeometry(f.w*.5,.5),new THREE.MeshBasicMaterial({color:lc,transparent:true,opacity:.5}));sg.position.set(0,SY+f.h+.6,.05);G.add(sg);
@@ -83,7 +83,7 @@ function build(k){
  const n=ST.length,bm=new THREE.InstancedMesh(new THREE.BoxGeometry(.46,.2,.46).rotateX(.18),M(0xffffff),n),bk=new THREE.InstancedMesh(seatBack(),M(0xffffff),n),am=new THREE.InstancedMesh(new THREE.CylinderGeometry(.04,.04,.42,8).rotateX(Math.PI/2),M(0x1c1c1c),n),m=new THREE.Matrix4();
  ST.forEach((s,i)=>{const ya=s.ya,cs=Math.cos(ya),sn=Math.sin(ya),qt=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),ya),u1=new THREE.Vector3(1,1,1),put=(o,ox,oy,oz,q)=>{m.compose(new THREE.Vector3(s.x+ox*cs+oz*sn,s.top+oy,s.z-ox*sn+oz*cs),q||qt,u1);o.setMatrixAt(i,m)};put(bm,0,.3,0);const rc2=(f.rec==null?30:f.rec)*D,qb=qt.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),rc2));put(bk,0,.32+.32*Math.cos(rc2),.2+.32*Math.sin(rc2),qb);put(am,.26,.5,0)});
  const hd=new THREE.InstancedMesh(new THREE.SphereGeometry(.125,12,10).scale(.9,1.15,1),M(0x090b0e,{roughness:1}),n);HD=hd;hd.visible=showCrowd;G.add(bm,bk,am,hd);cache.push(bm,bk,am,hd);BM=bm;BK=bk;crowd();pl.position.set(0,cy,6);
- tgt.set(0,H*.3,Dp*.5);rad=Dp*1.05;buildMap();buildLegend();cxUpd();sel(bestSeat(),true)}
+ tgt.set(0,H*.3,Dp*.5);rad=Dp*1.05;buildMap();buildLegend();cxUpd();applyLights();sel(bestSeat(),true)}
 function score(i,t){const s=ST[i],cy=SY+f.h/2,d=Math.hypot(s.x,s.z),fov=2*Math.atan((f.w/2)/d)/D,neck=Math.abs(Math.atan((cy-s.eye)/s.z)/D),off=Math.abs(s.x)/(f.w/2),az=Math.atan(Math.abs(s.x)/s.z)/D;
  const cl=v=>Math.max(0,Math.min(1,v)),sf=cl(1-Math.abs(fov-52)/40),sn=cl(1-neck/25),so=cl(1-off*1.2);
  if(t==='d')return cl(1-az/28)*.5+cl(1-neck/32)*.25+cl(d/(f.w*.9))*.25;
@@ -91,11 +91,19 @@ function score(i,t){const s=ST[i],cy=SY+f.h/2,d=Math.hypot(s.x,s.z),fov=2*Math.a
  if(t==='m')return cl(1-Math.abs(fov-68)/28)*.55+so*.25+sn*.2;
  return sf*.45+sn*.3+so*.25}
 function bestSeat(){const t=$('hm').value||'n';let b=0,s=-1;ST.forEach((_,i)=>{const v=score(i,t);if(v>s){s=v;b=i}});return b}
-function rowPick(ri,side){const r=f.rows[ri];let b=r.k0;for(let j=0;j<r[1].length;j++){const k=r.k0+j;if(side?ST[k].x>ST[b].x:Math.abs(ST[k].x)<Math.abs(ST[b].x))b=k}return b}
+function rowPick(ri,side){const r=f.rows[ri];let b=r.k0;for(let j=0;j<r[1].length;j++){const k=r.k0+j,x=ST[k].x,y=ST[b].x;if(side>0?x>y:side<0?x<y:Math.abs(x)<Math.abs(y))b=k}return b}
 function paint(){const h=$('hm').value,ui=(f.th||{}).ui||'',a=new THREE.Color((f.th||{}).sc||0x14b497),b=new THREE.Color(0xf5b82e);
  ST.forEach((s,i)=>{const sd=f.sd&&f.sd(s.s);let c=sd?new THREE.Color(0x23252b):a,css=sd?'#3a3d44':ui;if(h){const hc=new THREE.Color().setHSL(score(i,h)*.36,.85,.42);css='#'+hc.getHexString();if(mode==='3')c=hc}
   if(i===sk){c=b;css=''}BM.setColorAt(i,c);BK.setColorAt(i,c);if(BT[i])BT[i].style.background=css});
  BM.instanceColor.needsUpdate=BK.instanceColor.needsUpdate=true}
+function applyLights(){amb.intensity=lightsOn?2.6:.3;amb.color.setHex(lightsOn?0xffffff:0x6b8a90);if(scM)scM.color.setScalar(lightsOn?(videoOn?.65:.3):1);if(BEAM)BEAM.visible=!lightsOn;$('lt').textContent='💡 Lampu: '+(lightsOn?'Nyala':'Mati');$('lt').classList.toggle('lon',lightsOn)}
+$('lt').onclick=()=>{lightsOn=!lightsOn;applyLights()};
+const vid=document.createElement('video');vid.loop=true;vid.playsInline=true;vid.preload='auto';let vt=0;
+function setVideo(src){videoOn=!!src;vid.pause();$('ar').disabled=!!src;
+ if(src){vid.src=KR.base+src;vid.muted=false;vid.play().catch(()=>{vid.muted=true;vid.play().catch(()=>{})})}else{vid.removeAttribute('src');vid.load();updateScreenTex()}applyLights()}
+function vidFrame(){if(vid.readyState<2||(vt++&1))return;const c=sTex.image,x=c.getContext('2d'),w=c.width,h=c.height,va=vid.videoWidth/vid.videoHeight||1;let dw=w,dh=w/va;if(dh>h){dh=h;dw=h*va}
+ x.fillStyle='#000';x.fillRect(0,0,w,h);x.drawImage(vid,(w-dw)/2,(h-dh)/2,dw,dh);sTex.needsUpdate=true;if(curTx)curTx.needsUpdate=true}
+if(KR.videos&&KR.videos.length){$('vl').style.display='';KR.videos.forEach(v=>{const o=document.createElement('option');o.value=v.src;o.textContent=v.t;$('vs').appendChild(o)});$('vs').onchange=()=>setVideo($('vs').value)}
 function crowd(){if(!HD)return;const z0=new THREE.Matrix4().makeScale(0,0,0),m=new THREE.Matrix4(),u=new THREE.Vector3(1,1,1),q=new THREE.Quaternion(),ay=new THREE.Vector3(0,1,0);
  ST.forEach((s,i)=>{if(i===sk||(i*37+(i>>3)*11)%10>6)HD.setMatrixAt(i,z0);else{q.setFromAxisAngle(ay,s.ya);m.compose(new THREE.Vector3(s.x+.4*Math.sin(s.ya),s.top+.88,s.z+.4*Math.cos(s.ya)),q,u);HD.setMatrixAt(i,m)}});HD.instanceMatrix.needsUpdate=true}
 const CXT={'':'Pilih kriteria di atas untuk menandai kursi yang cocok di denah.',d:'Sejajar tengah layar dan tidak terlalu dekat, jadi gambar tidak terlihat miring atau melebar.',l:'Sudut dongak kecil dan tidak terlalu ke pinggir, supaya leher tidak pegal.',m:'Lebih dekat ke layar (tapi tidak terlalu dekat) supaya gambar terlihat lebih tajam. Perkiraan umum, bukan saran medis.'};
@@ -127,7 +135,7 @@ function pkRender(){const q=$('pks').value.trim().toLowerCase();
  const items=q?KR.list.filter(x=>(x.n+' '+x.loc+' '+x.au+' '+x.cat).toLowerCase().includes(q)):KR.brands.find(b=>b.id===curBr).ks,g={};
  items.forEach(x=>(g[x.loc||'Lokasi belum dicatat']=g[x.loc||'Lokasi belum dicatat']||[]).push(x));
  $('pkl').innerHTML=items.length?Object.keys(g).map(l=>'<div class="pg">'+l+'</div>'+g[l].map(x=>'<button class="pi'+(x.id===curK?' on':'')+'" data-k="'+x.id+'"><span>'+(x.loc?x.au+(x.cat&&x.cat!==x.au?' · '+x.cat:''):x.n)+'</span><span class="bd'+(x.real?' r':'')+'">'+(x.real?'Denah asli':'Estimasi')+'</span></button>').join('')).join(''):'<div class="pe">Studio tidak ditemukan</div>'}
-function go(k){const b=brOf(k);curK=k;curBr=b.id;$('pkbr').textContent=b.n;$('pkbr').style.setProperty('--c',b.c);{const x=KR.list.find(y=>y.id===k);$('pkn').textContent=x.loc?x.loc+' · '+x.au:x.n}$('pk').classList.remove('o');
+function go(k){cc=0;const pb=document.querySelector('[data-q=c]');if(pb)pb.textContent='◣ Pojok';const b=brOf(k);curK=k;curBr=b.id;$('pkbr').textContent=b.n;$('pkbr').style.setProperty('--c',b.c);{const x=KR.list.find(y=>y.id===k);$('pkn').textContent=x.loc?x.loc+' · '+x.au:x.n}$('pk').classList.remove('o');
  build(k);setMode(mode);document.title=C[k].n+' – Simulasi Kursi 3D | KapanRilis';const lp=$('lp');if(lp)lp.style.display='none'}
 function nav(k,push){const run=()=>{go(k);if(push)history.pushState({k},'',KR.href(k))};
  if(C[k])return run();const sc=document.createElement('script');sc.src=KRBASE+'data/'+k+'.js';sc.onload=run;sc.onerror=()=>{location.href=KR.href(k)};document.head.appendChild(sc)}
@@ -140,12 +148,15 @@ document.addEventListener('click',e=>{if(!e.composedPath().includes($('pk')))$('
 addEventListener('popstate',e=>{if(e.state&&e.state.k)nav(e.state.k,false)});
 $('mR').onclick=()=>setMode('R');$('m3').onclick=()=>setMode('3');
 $('map').onclick=e=>{const k=e.target.dataset.k;if(k==null)return;sel(+k);setMode('R')};
-document.querySelector('.q').onclick=e=>{const q=e.target.dataset.q;if(!q)return;const n=f.rows.length;
- const k={f:rowPick(0),m:rowPick(Math.round((n-1)*.6)),b:rowPick(n-1),c:rowPick(Math.round(n/2),1),best:bestSeat()}[q];sel(k);setMode('R')};
+function rowCtr(ri,dir){for(let i=ri;i>=0&&i<f.rows.length;i+=dir){const k=rowPick(i);if(Math.abs(ST[k].x)<=1.3)return k}return rowPick(ri)}
+const CN=['kiri depan','kanan depan','kiri belakang','kanan belakang'];
+document.querySelector('.q').onclick=e=>{const bt=e.target.closest('button'),q=bt&&bt.dataset.q;if(!q)return;const n=f.rows.length;let k;
+ if(q==='c'){const i=cc%4;k=rowPick(i<2?0:n-1,i%2?1:-1);cc++;bt.textContent='◣ Pojok: '+CN[i]}
+ else k={f:rowCtr(0,1),m:rowPick(Math.round((n-1)/2)),b:rowCtr(n-1,-1),best:bestSeat()}[q];sel(k);setMode('R')};
 $('hm').onchange=()=>{buildLegend();cxUpd();sel(sk,true)};$('ar').onchange=updateScreenTex;
 $('tglCrowd').onclick=e=>{showCrowd=!showCrowd;e.target.textContent=showCrowd?'Aktif':'Mati';e.target.classList.toggle('act',showCrowd);HD.visible=showCrowd};
 const tog=()=>$('pn').classList.toggle('h');$('hide').onclick=tog;$('hb').onclick=tog;
-addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')tog()});
+addEventListener('keydown',e=>{if(e.key==='h'||e.key==='H')tog();if(e.key==='l'||e.key==='L')$('lt').click()});
 let dr=null,mv=0;
 cv.onpointerdown=e=>{dr={x:e.clientX,y:e.clientY};mv=0;cv.setPointerCapture(e.pointerId)};
 cv.onpointermove=e=>{if(!dr||pt.size>1)return;const dx=e.clientX-dr.x,dy=e.clientY-dr.y;dr={x:e.clientX,y:e.clientY};mv+=Math.abs(dx)+Math.abs(dy);
@@ -164,6 +175,6 @@ new ResizeObserver(size).observe(cv);size();
 (function loop(){requestAnimationFrame(loop);if(!ST.length)return;
  if(mode==='R'){const s=ST[sk];cam.position.set(s.ex,s.eye,s.ez);cam.rotation.set(pit,yaw,0,'YXZ')}
  else{cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt)}
- pl.intensity=1.4+Math.sin(performance.now()*.002)*.35;R.render(S,cam)})();
+ pl.intensity=lightsOn?0.35:1.4+Math.sin(performance.now()*.002)*.35;if(videoOn)vidFrame();R.render(S,cam)})();
 if(KR.spa)KR.landing(go);else{const k0=document.body.dataset.studio;history.replaceState({k:k0},'');go(k0)}
 }
