@@ -53,7 +53,13 @@ KR.brands=[
     "n": "Cinépolis ULTRA XD",
     "h": "cinepolis-ultra-xd.html",
     "real": false
-   }
+   },
+  {
+   "id": "cinpp",
+   "n": "Cinépolis Pejaten Park (Reguler)",
+   "h": "cinepolis-pejaten-park-reguler.html",
+   "real": true
+  }
   ]
  }
 ];
