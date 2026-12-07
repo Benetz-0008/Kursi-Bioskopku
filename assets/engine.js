@@ -124,9 +124,10 @@ function setMode(m){mode=m;if(ST.length)paint();$('mR').classList.toggle('on',m=
 let curK=null,curBr=null;const KRBASE=KR.base,brOf=k=>KR.brands.find(b=>b.ks.some(x=>x.id===k));
 function pkRender(){const q=$('pks').value.trim().toLowerCase();
  $('pkt').innerHTML=KR.brands.map(b=>'<button data-b="'+b.id+'" class="'+(!q&&b.id===curBr?'on':'')+'" style="--c:'+b.c+'">'+b.n+'</button>').join('');
- const items=q?KR.list.filter(x=>x.n.toLowerCase().includes(q)):KR.brands.find(b=>b.id===curBr).ks;
- $('pkl').innerHTML=items.length?items.map(x=>'<button class="pi'+(x.id===curK?' on':'')+'" data-k="'+x.id+'"><span>'+x.n+'</span><span class="bd'+(x.real?' r':'')+'">'+(x.real?'Denah asli':'Estimasi')+'</span></button>').join(''):'<div class="pe">Studio tidak ditemukan</div>'}
-function go(k){const b=brOf(k);curK=k;curBr=b.id;$('pkbr').textContent=b.n;$('pkbr').style.setProperty('--c',b.c);$('pkn').textContent=C[k].n;$('pk').classList.remove('o');
+ const items=q?KR.list.filter(x=>(x.n+' '+x.loc+' '+x.au+' '+x.cat).toLowerCase().includes(q)):KR.brands.find(b=>b.id===curBr).ks,g={};
+ items.forEach(x=>(g[x.loc||'Lokasi belum dicatat']=g[x.loc||'Lokasi belum dicatat']||[]).push(x));
+ $('pkl').innerHTML=items.length?Object.keys(g).map(l=>'<div class="pg">'+l+'</div>'+g[l].map(x=>'<button class="pi'+(x.id===curK?' on':'')+'" data-k="'+x.id+'"><span>'+(x.loc?x.au+(x.cat&&x.cat!==x.au?' · '+x.cat:''):x.n)+'</span><span class="bd'+(x.real?' r':'')+'">'+(x.real?'Denah asli':'Estimasi')+'</span></button>').join('')).join(''):'<div class="pe">Studio tidak ditemukan</div>'}
+function go(k){const b=brOf(k);curK=k;curBr=b.id;$('pkbr').textContent=b.n;$('pkbr').style.setProperty('--c',b.c);{const x=KR.list.find(y=>y.id===k);$('pkn').textContent=x.loc?x.loc+' · '+x.au:x.n}$('pk').classList.remove('o');
  build(k);setMode(mode);document.title=C[k].n+' – Simulasi Kursi 3D | KapanRilis';const lp=$('lp');if(lp)lp.style.display='none'}
 function nav(k,push){const run=()=>{go(k);if(push)history.pushState({k},'',KR.href(k))};
  if(C[k])return run();const sc=document.createElement('script');sc.src=KRBASE+'data/'+k+'.js';sc.onload=run;sc.onerror=()=>{location.href=KR.href(k)};document.head.appendChild(sc)}

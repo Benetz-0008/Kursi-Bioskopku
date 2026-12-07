@@ -5,16 +5,22 @@ KR.brands=[
   "c": "#e0b84a",
   "ks": [
    {
-    "id": "xxi",
-    "n": "XXI Infinity Vision",
-    "h": "xxi-infinity-vision.html",
-    "real": false
-   },
-   {
     "id": "imx",
     "n": "IMAX Gandaria City",
     "h": "imax-gandaria-city.html",
-    "real": true
+    "real": true,
+    "loc": "Gandaria City",
+    "au": "IMAX Studio 1",
+    "cat": "IMAX"
+   },
+   {
+    "id": "xxi",
+    "n": "XXI Infinity Vision",
+    "h": "xxi-infinity-vision.html",
+    "real": false,
+    "loc": "",
+    "au": "Infinity Vision",
+    "cat": ""
    }
   ]
  },
@@ -24,22 +30,40 @@ KR.brands=[
   "c": "#ff4b55",
   "ks": [
    {
+    "id": "cgvgi4",
+    "n": "CGV Grand Indonesia · Audi 4 (Regular)",
+    "h": "cgv-grand-indonesia-audi-4.html",
+    "real": true,
+    "loc": "Grand Indonesia",
+    "au": "Audi 4",
+    "cat": "Regular"
+   },
+   {
     "id": "cgv",
     "n": "CGV Starium",
     "h": "cgv-starium.html",
-    "real": true
+    "real": true,
+    "loc": "",
+    "au": "Starium",
+    "cat": "Starium"
    },
    {
     "id": "audi",
     "n": "CGV Audi",
     "h": "cgv-audi.html",
-    "real": true
+    "real": true,
+    "loc": "",
+    "au": "Audi",
+    "cat": "Regular"
    },
    {
     "id": "scx",
     "n": "CGV ScreenX",
     "h": "cgv-screenx.html",
-    "real": false
+    "real": false,
+    "loc": "",
+    "au": "ScreenX",
+    "cat": "ScreenX"
    }
   ]
  },
@@ -49,17 +73,23 @@ KR.brands=[
   "c": "#4d8dff",
   "ks": [
    {
+    "id": "cinpp",
+    "n": "Cinépolis Pejaten Park (Reguler)",
+    "h": "cinepolis-pejaten-park-reguler.html",
+    "real": true,
+    "loc": "The Pejaten Park",
+    "au": "Studio Reguler",
+    "cat": "Reguler"
+   },
+   {
     "id": "cin",
     "n": "Cinépolis ULTRA XD",
     "h": "cinepolis-ultra-xd.html",
-    "real": false
-   },
-  {
-   "id": "cinpp",
-   "n": "Cinépolis Pejaten Park (Reguler)",
-   "h": "cinepolis-pejaten-park-reguler.html",
-   "real": true
-  }
+    "real": false,
+    "loc": "",
+    "au": "ULTRA XD",
+    "cat": "ULTRA XD"
+   }
   ]
  }
 ];
