@@ -60,7 +60,7 @@ function build(k){
    oR=g&&r[1].includes(g.c0)&&r[1].includes(g.c0+1)?.55:0,oL=g&&r[1].includes(g.c1)&&r[1].includes(g.c1-1)?-.55:0;
   r[1].forEach(n=>{let x=X(n),zz=z-(f.rc?x*x/(2*f.rc):0),ya=f.rc?Math.atan(x/f.rc):0;
    if(g&&(n<=g.c0||n>=g.c1)){const w=n<=g.c0,px=X(w?pR:pL);ya=(w?1:-1)*g.a*D;x=px+(x-px)*Math.cos(ya)+(w?oR:oL);zz-=(X(n)-px)*Math.sin(ya)}
-   ST.push({l:r[0],n,x,s:sf(n),z:zz,ya,top:y,eye:y+1,ex:x+.28*Math.sin(ya),ez:zz+.28*Math.cos(ya)})})}});
+   ST.push({l:r[0],n,t:r[5],x,s:sf(n),z:zz,ya,top:y,eye:y+1,ex:x+.28*Math.sin(ya),ez:zz+.28*Math.cos(ya)})})}});
  const W=Math.max(f.ns*SW+5,f.w+3),Dp=z+3,H=SY+f.h+y+3,cy=SY+f.h/2;
  const hall=new THREE.Mesh(new THREE.BoxGeometry(W,H,Dp+1),M(t.wc||0x0a1316,{side:THREE.BackSide}));hall.position.set(0,H/2,Dp/2-.5);G.add(hall);cache.push(hall);
  curTx=null;updateScreenTex();let sc;if(f.cr){const Rr=f.cr,tl=f.w/Rr,tx=sTex.clone();curTx=tx;tx.needsUpdate=true;tx.wrapS=THREE.RepeatWrapping;tx.repeat.x=-1;tx.offset.x=1;
@@ -93,7 +93,7 @@ function score(i,t){const s=ST[i],cy=SY+f.h/2,d=Math.hypot(s.x,s.z),fov=2*Math.a
 function bestSeat(){const t=$('hm').value||'n';let b=0,s=-1;ST.forEach((_,i)=>{const v=score(i,t);if(v>s){s=v;b=i}});return b}
 function rowPick(ri,side){const r=f.rows[ri];let b=r.k0;for(let j=0;j<r[1].length;j++){const k=r.k0+j,x=ST[k].x,y=ST[b].x;if(side>0?x>y:side<0?x<y:Math.abs(x)<Math.abs(y))b=k}return b}
 function paint(){const h=$('hm').value,ui=(f.th||{}).ui||'',a=new THREE.Color((f.th||{}).sc||0x14b497),b=new THREE.Color(0xf5b82e);
- ST.forEach((s,i)=>{const sd=f.sd&&f.sd(s.s);let c=sd?new THREE.Color(0x23252b):a,css=sd?'#3a3d44':ui;if(h){const hc=new THREE.Color().setHSL(score(i,h)*.36,.85,.42);css='#'+hc.getHexString();if(mode==='3')c=hc}
+ ST.forEach((s,i)=>{const sd=f.sd&&f.sd(s.s);let c=sd?new THREE.Color(0x23252b):a,css=sd?'#3a3d44':ui;if(s.t==='sb'){c=new THREE.Color(0xe0508f);css='#c2478b'}if(h){const hc=new THREE.Color().setHSL(score(i,h)*.36,.85,.42);css='#'+hc.getHexString();if(mode==='3')c=hc}
   if(i===sk){c=b;css=''}BM.setColorAt(i,c);BK.setColorAt(i,c);if(BT[i])BT[i].style.background=css});
  BM.instanceColor.needsUpdate=BK.instanceColor.needsUpdate=true}
 function applyLights(){amb.intensity=lightsOn?2.6:.3;amb.color.setHex(lightsOn?0xffffff:0x6b8a90);if(scM)scM.color.setScalar(lightsOn?(videoOn?.65:.3):1);if(BEAM)BEAM.visible=!lightsOn;$('lt').textContent='💡 Lampu: '+(lightsOn?'Nyala':'Mati');$('lt').classList.toggle('lon',lightsOn)}
@@ -109,7 +109,7 @@ function crowd(){if(!HD)return;const z0=new THREE.Matrix4().makeScale(0,0,0),m=n
 const CXT={'':'Pilih kriteria di atas untuk menandai kursi yang cocok di denah.',d:'Sejajar tengah layar dan tidak terlalu dekat, jadi gambar tidak terlihat miring atau melebar.',l:'Sudut dongak kecil dan tidak terlalu ke pinggir, supaya leher tidak pegal.',m:'Lebih dekat ke layar (tapi tidak terlalu dekat) supaya gambar terlihat lebih tajam. Perkiraan umum, bukan saran medis.'};
 function cxUpd(){$('cx').textContent=CXT[$('hm').value]}
 function buildLegend(){const h=$('hm').value,ui=(f.th||{}).ui||'#0f6f60';let t='<span><i style="background:#f5b82e"></i>Kursi dipilih</span>';
- t+=h?'<span><i style="background:#10b981"></i>Paling cocok</span><span><i style="background:#eab308"></i>Lumayan</span><span><i style="background:#ef4444"></i>Kurang cocok</span>':'<span><i style="background:'+ui+'"></i>Kursi reguler</span>'+(f.sd?'<span><i style="background:#3a3d44"></i>'+(f.sdLabel||'Area khusus')+'</span>':'');
+ t+=h?'<span><i style="background:#10b981"></i>Paling cocok</span><span><i style="background:#eab308"></i>Lumayan</span><span><i style="background:#ef4444"></i>Kurang cocok</span>':'<span><i style="background:'+ui+'"></i>Kursi reguler</span>'+(f.sd?'<span><i style="background:#3a3d44"></i>'+(f.sdLabel||'Area khusus')+'</span>':'')+(f.rows.some(r=>r[5]==='sb')?'<span><i style="background:#c2478b"></i>Sweetbox</span>':'');
  $('leg').innerHTML=t}
 function buildMap(){const mp=$('map');mp.innerHTML='';BT=[];mp.style.setProperty('--bw',f.ns>30?'21px':'26px');$('scr').textContent=`Layar ${f.n} (${f.w} m × ${f.h} m)`;
  for(let i=0;i<f.rows.length;i++){const r=f.rows[i],d=document.createElement('div'),mm={};d.className='rw';d.innerHTML=`<i>${r[0]}</i>`;
