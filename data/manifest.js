@@ -39,6 +39,7 @@ KR.brands=[
     "cat": "Regular"
    },
   {"id":"cgvcp6","n":"CGV Central Park · Audi 6 (Regular)","h":"cgv-central-park-audi-6.html","real":true,"loc":"Central Park","au":"Audi 6","cat":"Regular"},
+  {"id":"cgvcp7","n":"CGV Central Park · Audi 7 (Regular)","h":"cgv-central-park-audi-7.html","real":true,"loc":"Central Park","au":"Audi 7","cat":"Regular"},
    {
     "id": "cgv",
     "n": "CGV Starium",
