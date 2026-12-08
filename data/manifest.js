@@ -83,6 +83,7 @@ KR.brands=[
     "cat": "Reguler"
    },
   {"id":"cinsp","n":"Cinépolis Senayan Park · Studio Reguler","h":"cinepolis-senayan-park-reguler.html","real":true,"loc":"Senayan Park","au":"Studio Reguler","cat":"Reguler"},
+  {"id":"cinmx","n":"Cinépolis Senayan Park · Macro XE","h":"cinepolis-senayan-park-macro-xe.html","real":true,"loc":"Senayan Park","au":"Macro XE","cat":"Macro XE"},
    {
     "id": "cin",
     "n": "Cinépolis ULTRA XD",
