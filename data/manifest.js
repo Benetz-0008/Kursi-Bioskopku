@@ -13,6 +13,7 @@ KR.brands=[
     "au": "IMAX Studio 1",
     "cat": "IMAX"
    },
+  {"id":"xxidj1","n":"XXI Djakarta · Studio 1 (Regular)","h":"xxi-djakarta-studio-1.html","real":true,"loc":"Djakarta XXI","au":"Studio 1","cat":"Regular"},
   {"id":"xxigc2","n":"XXI Gandaria City · Studio 2 (Regular)","h":"xxi-gandaria-city-studio-2.html","real":true,"loc":"Gandaria City","au":"Studio 2","cat":"Regular"},
    {
     "id": "xxi",
