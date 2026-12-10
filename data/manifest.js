@@ -13,6 +13,7 @@ KR.brands=[
     "au": "IMAX Studio 1",
     "cat": "IMAX"
    },
+  {"id":"xxigc2","n":"XXI Gandaria City · Studio 2 (Regular)","h":"xxi-gandaria-city-studio-2.html","real":true,"loc":"Gandaria City","au":"Studio 2","cat":"Regular"},
    {
     "id": "xxi",
     "n": "XXI Infinity Vision",
