@@ -14,6 +14,11 @@ KR.brands=[
     "cat": "IMAX"
    },
   {"id":"xxidj1","n":"XXI Djakarta · Studio 1 (Regular)","h":"xxi-djakarta-studio-1.html","real":true,"loc":"Djakarta XXI","au":"Studio 1","cat":"Regular"},
+  {"id":"xxipu1","n":"XXI Puri · Studio 1 (Regular)","h":"xxi-puri-studio-1.html","real":true,"loc":"Puri XXI","au":"Studio 1","cat":"Regular"},
+  {"id":"xxipu7","n":"XXI Puri · Studio 7 (Regular)","h":"xxi-puri-studio-7.html","real":true,"loc":"Puri XXI","au":"Studio 7","cat":"Regular"},
+  {"id":"xxita1","n":"XXI Taman Anggrek · Studio 1 (Regular)","h":"xxi-taman-anggrek-studio-1.html","real":true,"loc":"Taman Anggrek XXI","au":"Studio 1","cat":"Regular"},
+  {"id":"xxigc4","n":"XXI Gandaria City · Studio 4 (Regular)","h":"xxi-gandaria-city-studio-4.html","real":true,"loc":"Gandaria City XXI","au":"Studio 4","cat":"Regular"},
+  {"id":"xxikg7","n":"XXI Kelapa Gading · Studio 7 (Regular)","h":"xxi-kelapa-gading-studio-7.html","real":true,"loc":"Kelapa Gading XXI","au":"Studio 7","cat":"Regular"},
   {"id":"xxigc2","n":"XXI Gandaria City · Studio 2 (Regular)","h":"xxi-gandaria-city-studio-2.html","real":true,"loc":"Gandaria City","au":"Studio 2","cat":"Regular"},
    {
     "id": "xxi",
