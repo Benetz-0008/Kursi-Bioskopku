@@ -19,6 +19,9 @@ KR.brands=[
   {"id":"xxita1","n":"XXI Taman Anggrek · Studio 1 (Regular)","h":"xxi-taman-anggrek-studio-1.html","real":true,"loc":"Taman Anggrek XXI","au":"Studio 1","cat":"Regular"},
   {"id":"xxigc4","n":"XXI Gandaria City · Studio 4 (Regular)","h":"xxi-gandaria-city-studio-4.html","real":true,"loc":"Gandaria City XXI","au":"Studio 4","cat":"Regular"},
   {"id":"xxikg7","n":"XXI Kelapa Gading · Studio 7 (Regular)","h":"xxi-kelapa-gading-studio-7.html","real":true,"loc":"Kelapa Gading XXI","au":"Studio 7","cat":"Regular"},
+  {"id":"xxibm3","n":"XXI Blok M Square · Studio 3 (Regular)","h":"xxi-blok-m-square-studio-3.html","real":true,"loc":"Blok M Square XXI","au":"Studio 3","cat":"Regular"},
+  {"id":"xxibm4","n":"XXI Blok M Square · Studio 4 (Regular)","h":"xxi-blok-m-square-studio-4.html","real":true,"loc":"Blok M Square XXI","au":"Studio 4","cat":"Regular"},
+  {"id":"xxibm6","n":"XXI Blok M Square · Studio 6 (Regular)","h":"xxi-blok-m-square-studio-6.html","real":true,"loc":"Blok M Square XXI","au":"Studio 6","cat":"Regular"},
   {"id":"xxigc2","n":"XXI Gandaria City · Studio 2 (Regular)","h":"xxi-gandaria-city-studio-2.html","real":true,"loc":"Gandaria City","au":"Studio 2","cat":"Regular"},
    {
     "id": "xxi",
