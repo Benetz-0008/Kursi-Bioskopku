@@ -191,7 +191,8 @@ function buildMap(){const mp=$('map');mp.innerHTML='';BT=[];mp.style.setProperty
   for(let s=f.ns-1;s>=0;s--){if(mm[s]==null){d.appendChild(document.createElement('b'));continue}
    const b=document.createElement('button'),st=ST[mm[s]];b.textContent=st.l+st.n;b.dataset.k=mm[s];BT[mm[s]]=b;d.appendChild(b)}
   d.insertAdjacentHTML('beforeend',`<i>${r[0]}</i>`);mp.appendChild(d)}}
-function sel(k,quiet){sk=k;const s=ST[k],cy=SY+f.h/2,dist=Math.hypot(s.x,cy-s.eye,s.z),fov=2*Math.atan((f.w/2)/Math.hypot(s.x,s.z))/D,neck=Math.atan((cy-s.eye)/s.z)/D;
+let tr=null;
+function sel(k,quiet){tr=!quiet&&mode==='R'&&k!==sk?{t0:performance.now(),p:cam.position.clone(),yw:cam.rotation.y,pt:cam.rotation.x}:null;sk=k;const s=ST[k],cy=SY+f.h/2,dist=Math.hypot(s.x,cy-s.eye,s.z),fov=2*Math.atan((f.w/2)/Math.hypot(s.x,s.z))/D,neck=Math.atan((cy-s.eye)/s.z)/D;
  const ang=Math.abs(s.x)>f.w*.3?'Sudut Miring':'Tengah';
  {const ri=f.rows.findIndex((r,i)=>k>=r.k0&&(i===f.rows.length-1||k<f.rows[i+1].k0)),sc2=Math.round(score(k,$('hm').value||'n')*100),vd=sc2>=80?['Sangat cocok','#10b981']:sc2>=65?['Cocok','#84cc16']:sc2>=50?['Cukup','#eab308']:['Kurang cocok','#ef4444'];
  $('sn').textContent=s.l+s.n;$('ss').textContent=ang+' · Baris '+(ri+1)+' dari '+f.rows.length;
@@ -200,7 +201,7 @@ function sel(k,quiet){sk=k;const s=ST[k],cy=SY+f.h/2,dist=Math.hypot(s.x,cy-s.ey
  BT.forEach(b=>b&&b.classList.remove('s'));BT[k]&&BT[k].classList.add('s');
  ring.position.set(s.x,s.top+1.6,s.z);paint();crowd();
  if(!quiet||mode==='R'){yaw=Math.atan2(s.ex,s.ez);pit=Math.atan((cy-s.eye)/Math.hypot(s.ex,s.ez))}}
-function setMode(m){mode=m;if(ST.length)paint();$('mR').classList.toggle('on',m==='R');$('m3').classList.toggle('on',m==='3');ring.visible=m==='3';
+function setMode(m){if(m!=='R')tr=null;mode=m;if(ST.length)paint();$('mR').classList.toggle('on',m==='R');$('m3').classList.toggle('on',m==='3');ring.visible=m==='3';
  $('hint').textContent=m==='R'?'Seret layar untuk menoleh':'Seret: putar · Scroll/cubit: zoom · Klik kursi: duduk';$('nt').textContent='ⓘ '+f.note+(f.x?' · '+f.x:'');
  if(m==='R'){const s=ST[sk];yaw=Math.atan2(s.ex,s.ez);pit=Math.atan((SY+f.h/2-s.eye)/Math.hypot(s.ex,s.ez))}}
 let curK=null,curBr=null;const KRBASE=KR.base,brOf=k=>KR.brands.find(b=>b.ks.some(x=>x.id===k));
@@ -247,7 +248,9 @@ function pick(e){const r=cv.getBoundingClientRect();v2.set((e.clientX-r.left)/r.
 function size(){const w=cv.clientWidth,h=cv.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio,2));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 new ResizeObserver(size).observe(cv);size();
 (function loop(){requestAnimationFrame(loop);if(!ST.length)return;
- if(mode==='R'){const s=ST[sk];cam.position.set(s.ex,s.eye,s.ez);cam.rotation.set(pit,yaw,0,'YXZ')}
+ if(mode==='R'){const s=ST[sk];cam.position.set(s.ex,s.eye,s.ez);cam.rotation.set(pit,yaw,0,'YXZ');
+  if(tr){const q=Math.min(1,(performance.now()-tr.t0)/900),e=q<.5?4*q*q*q:1-Math.pow(2-2*q,3)/2,d=yaw-tr.yw;cam.position.lerpVectors(tr.p,new THREE.Vector3(s.ex,s.eye,s.ez),e);cam.position.y+=Math.sin(Math.PI*e)*.35;
+   cam.rotation.set(tr.pt+(pit-tr.pt)*e,tr.yw+Math.atan2(Math.sin(d),Math.cos(d))*e,0,'YXZ');if(q>=1)tr=null}}
  else{cam.position.set(tgt.x+rad*Math.sin(ph)*Math.sin(th),tgt.y+rad*Math.cos(ph),tgt.z+rad*Math.sin(ph)*Math.cos(th));cam.lookAt(tgt)}
  pl.intensity=(lightsOn?0.35:.6+Math.sin(performance.now()*.002)*.15)*adapt;if(videoOn)vidFrame();sampleScreen();lightsUpdate(performance.now()*.001);R.render(S,cam)})();
 if(KR.spa)KR.landing(go);else{const k0=document.body.dataset.studio;history.replaceState({k:k0},'');go(k0)}
