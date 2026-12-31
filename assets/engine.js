@@ -138,7 +138,7 @@ function build(k){
    G.add(im);cache.push(im)}
   else{const p=new THREE.Mesh(new THREE.BoxGeometry(W-.2,r.y,f.pit+dz),FM);p.position.set(0,r.y/2,r.z-dz/2);G.add(p);cache.push(p)}
   [-1,1].forEach(s=>{const l=new THREE.Mesh(new THREE.BoxGeometry(.06,.04,.5),tm);l.position.set(s*(W/2-.6),r.y+.03,r.z-(f.rc?Math.pow(W/2-.6,2)/(2*f.rc):0));G.add(l)});
-  if(dz){const rl=new THREE.Mesh(new THREE.BoxGeometry(W-.2,1,.05),M(0x111111));rl.position.set(0,r.y+.5,r.z-f.pit/2-.1);G.add(rl);cache.push(rl)}});
+  });
  const n=ST.length,FT=fabricTex(),FB=M(0xffffff,{map:FT,bumpMap:FT,bumpScale:.003,roughness:.9}),bm=new THREE.InstancedMesh(cushion(),FB,n),bk=new THREE.InstancedMesh(seatBack(),FB,n),am=new THREE.InstancedMesh(rbox(.08,.058,.5,.026),M(0x1c1c1c,{roughness:.45}),2*n),pn=new THREE.InstancedMesh(sidePanel(),M(0x17181b,{roughness:.55}),2*n),
   ba=new THREE.InstancedMesh(new THREE.BoxGeometry(.4,.24,.32),M(0x141414),n),cu=new THREE.InstancedMesh(new THREE.CylinderGeometry(.034,.034,.012,12),M(0x040404),n),
   sh=new THREE.InstancedMesh(new THREE.PlaneGeometry(.8,.9).rotateX(-Math.PI/2),new THREE.MeshBasicMaterial({map:shadowTex(),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2,opacity:.8}),n),m=new THREE.Matrix4();

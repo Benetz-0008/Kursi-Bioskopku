@@ -14,6 +14,10 @@ KR.brands=[
     "cat": "IMAX"
    },
   {"id":"xxidj1","n":"XXI Djakarta · Studio 1 (Regular)","h":"xxi-djakarta-studio-1.html","real":true,"loc":"Djakarta XXI","au":"Studio 1","cat":"Regular"},
+  {"id":"xxidj2","n":"XXI Djakarta · Studio 2 (Regular)","h":"xxi-djakarta-studio-2.html","real":true,"loc":"Djakarta XXI","au":"Studio 2","cat":"Regular"},
+  {"id":"xxihw3","n":"XXI Hollywood · Studio 3 (Regular)","h":"xxi-hollywood-studio-3.html","real":true,"loc":"Hollywood XXI","au":"Studio 3","cat":"Regular"},
+  {"id":"xxihw4","n":"XXI Hollywood · Studio 4 (Regular)","h":"xxi-hollywood-studio-4.html","real":true,"loc":"Hollywood XXI","au":"Studio 4","cat":"Regular"},
+  {"id":"xxihw5","n":"XXI Hollywood · Studio 5 (Regular)","h":"xxi-hollywood-studio-5.html","real":true,"loc":"Hollywood XXI","au":"Studio 5","cat":"Regular"},
   {"id":"xxipu1","n":"XXI Puri · Studio 1 (Regular)","h":"xxi-puri-studio-1.html","real":true,"loc":"Puri XXI","au":"Studio 1","cat":"Regular"},
   {"id":"xxipu7","n":"XXI Puri · Studio 7 (Regular)","h":"xxi-puri-studio-7.html","real":true,"loc":"Puri XXI","au":"Studio 7","cat":"Regular"},
   {"id":"xxita1","n":"XXI Taman Anggrek · Studio 1 (Regular)","h":"xxi-taman-anggrek-studio-1.html","real":true,"loc":"Taman Anggrek XXI","au":"Studio 1","cat":"Regular"},
