@@ -53,6 +53,12 @@ KR.brands=[
     "cat": "Regular"
    },
   {"id":"cgvgi3","n":"CGV Grand Indonesia · Audi 3 (Regular)","h":"cgv-grand-indonesia-audi-3.html","real":true,"loc":"Grand Indonesia","au":"Audi 3","cat":"Regular"},
+  {"id":"cgvcp9","n":"CGV Central Park · Audi 9 (Regular)","h":"cgv-central-park-audi-9.html","real":true,"loc":"Central Park","au":"Audi 9","cat":"Regular"},
+  {"id":"cgvpp1","n":"CGV Pacific Place · Audi 1 (Regular)","h":"cgv-pacific-place-audi-1.html","real":true,"loc":"Pacific Place","au":"Audi 1","cat":"Regular"},
+  {"id":"cgvpp3","n":"CGV Pacific Place · Audi 3 (Regular)","h":"cgv-pacific-place-audi-3.html","real":true,"loc":"Pacific Place","au":"Audi 3","cat":"Regular"},
+  {"id":"cgvfx2","n":"CGV FX Sudirman · Audi 2 (Regular)","h":"cgv-fx-sudirman-audi-2.html","real":true,"loc":"FX Sudirman","au":"Audi 2","cat":"Regular"},
+  {"id":"cgvsj2","n":"CGV Slipi Jaya · Audi 2 (Regular)","h":"cgv-slipi-jaya-audi-2.html","real":true,"loc":"Slipi Jaya","au":"Audi 2","cat":"Regular"},
+  {"id":"cgvsj3","n":"CGV Slipi Jaya · Audi 3 (Regular)","h":"cgv-slipi-jaya-audi-3.html","real":true,"loc":"Slipi Jaya","au":"Audi 3","cat":"Regular"},
   {"id":"cgvgi6","n":"CGV Grand Indonesia · Audi 6 (Regular)","h":"cgv-grand-indonesia-audi-6.html","real":true,"loc":"Grand Indonesia","au":"Audi 6","cat":"Regular"},
   {"id":"cgvgi7","n":"CGV Grand Indonesia · Audi 7 (Regular)","h":"cgv-grand-indonesia-audi-7.html","real":true,"loc":"Grand Indonesia","au":"Audi 7","cat":"Regular"},
   {"id":"cgvcp6","n":"CGV Central Park · Audi 6 (Regular)","h":"cgv-central-park-audi-6.html","real":true,"loc":"Central Park","au":"Audi 6","cat":"Regular"},
